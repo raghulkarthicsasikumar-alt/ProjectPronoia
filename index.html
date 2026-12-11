@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project PRONOIA — Home</title>
+<meta name="claude:search" content="A cinematic single-page website for a film collective, on a black ground with a warm, grainy light-leak glow. Hundreds of thousands of glowing particles form a black-hole disk, a lens, camera, clapperboard, film reel and director's chair that morph as you scroll and swirl around the cursor. Includes a community signup form and a project enquiry form.">
+<meta name="description" content="Original films from Dubai, and the story of how each one gets made.">
+<style>
+:root{
+  --bg:#050507; --text:#F4F0F6; --t2:#D8D3DC; --t3:#C9C4CF; --t4:#A9A3B2;
+  --accent:#6E2C5E; --accent-h:#8A3A77; --accent-glow:rgba(150,60,130,.55); --link:#E7B8DA;
+  --stage:min(100vh,1000px);
+  --pad:clamp(20px,4vw,48px);
+  /* System UI font, narrowed — the compact, condensed look of an editing suite UI */
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, Cantarell, Arial, sans-serif;
+  --font-narrow: "SF Pro Display Condensed", "Avenir Next Condensed", "Helvetica Neue Condensed", "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);font-stretch:semi-condensed;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:#8A3A77;color:#fff}
+a{color:var(--link)}a:hover{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid #C77AB4;outline-offset:3px}
+.narrow{font-family:var(--font-narrow);font-stretch:condensed;letter-spacing:-0.01em}
+
+/* stage */
+.stage{position:sticky;top:0;height:var(--stage);z-index:0;pointer-events:none}
+.stage canvas{display:block;width:100%;height:100%}
+.content{position:relative;z-index:1;margin-top:calc(-1 * var(--stage))}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;height:0}
+nav{max-width:1360px;margin:0 auto;padding:clamp(14px,2.2vh,22px) var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(180deg,rgba(5,5,7,.9),rgba(5,5,7,0))}
+.wordmark{color:var(--text);text-decoration:none;font-weight:800;font-size:24px;letter-spacing:.08em}
+.wordmark:hover{color:#fff;text-shadow:0 0 18px rgba(255,111,142,.6)}
+.navlinks{display:flex;align-items:center;gap:32px;font-size:15px}
+.navlink{color:var(--t3);text-decoration:none;transition:color .25s,text-shadow .25s}
+.navlink:hover{color:#fff;text-shadow:0 0 14px rgba(255,180,200,.55)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;font-stretch:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,box-shadow .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(180deg,#7A3268,#5E2350);color:#fff;border:1px solid rgba(255,190,235,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 rgba(0,0,0,0)}
+.btn-p:hover{color:#fff;background:linear-gradient(180deg,#913E7C,#6E2C5E);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 28px var(--accent-glow),0 0 80px rgba(150,60,130,.25)}
+.btn-g{color:var(--text);border:1px solid rgba(255,255,255,.3);background:rgba(5,5,7,.4);font-weight:500;backdrop-filter:blur(6px)}
+.btn-g:hover{color:#fff;background:rgba(255,255,255,.08);box-shadow:0 0 24px rgba(180,160,255,.25)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px;gap:8px}
+
+/* sections */
+.sec{max-width:1360px;margin:0 auto;min-height:var(--stage);padding:clamp(72px,10vh,96px) var(--pad);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(24px,4vw,48px)}
+.col{flex:1 1 460px;max-width:590px;display:flex;flex-direction:column;gap:24px}
+.spacer{flex:1 1 420px}
+.h2{margin:0;font-weight:700;font-size:clamp(40px,min(5.2vw,8.5vh),84px);line-height:.96;text-transform:uppercase;text-shadow:0 0 40px rgba(5,5,7,.85),0 0 2px rgba(5,5,7,.6)}
+.lead{margin:0;font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:var(--t2);text-shadow:0 0 18px rgba(5,5,7,.9)}
+.muted{margin:0;font-size:17px;line-height:1.65;color:var(--t4)}
+
+/* hero */
+#top{position:relative;height:calc(var(--stage) * 1.75)}
+.marker{position:absolute;left:0;width:1px;height:var(--stage);pointer-events:none}
+.hero{position:sticky;top:0;height:var(--stage);padding:96px 22px 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.hero h1{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;line-height:.84;text-transform:uppercase}
+.hero .eyebrow{font-family:var(--font-ui);font-stretch:normal;font-size:15px;font-weight:500;letter-spacing:.6em;padding-left:.6em;color:var(--t2)}
+.hero .title{font-size:clamp(72px,min(20vw,34vh),340px);letter-spacing:.005em;color:#fff;
+  text-shadow:0 0 30px rgba(255,150,110,.3),0 0 90px rgba(150,120,255,.22),0 0 48px rgba(5,5,7,.65);
+  animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{text-shadow:0 0 30px rgba(255,140,170,.30),0 0 90px rgba(150,120,255,.20),0 0 48px rgba(5,5,7,.65)}50%{text-shadow:0 0 38px rgba(255,160,185,.5),0 0 120px rgba(150,120,255,.35),0 0 48px rgba(5,5,7,.65)}}
+.hero p.sub{margin:0;max-width:540px;font-size:clamp(17px,1.6vw,22px);line-height:1.45;color:#E4DFE8;text-shadow:0 0 24px rgba(5,5,7,.9)}
+.hint{position:absolute;left:0;right:0;bottom:32px;margin:0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#9C96A6}
+.hint span{display:inline-block;width:1px;height:28px;background:linear-gradient(#9C96A6,transparent);margin:12px auto 0;display:block;animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* definition */
+.def{margin-top:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:10px}
+.def .word{margin:0;font-weight:700;font-size:32px}
+.def .word span{font-family:var(--font-ui);font-weight:400;font-size:16px;color:var(--t4)}
+.def p{margin:0;font-size:18px;line-height:1.6;color:var(--t3)}
+
+/* grid */
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden}
+.grid4 div{padding:18px 20px;background:rgba(5,5,7,.82);font-weight:600;font-size:18px;transition:background .3s,color .3s}
+.grid4 div:hover{background:rgba(30,18,32,.9);color:#fff}
+
+/* badge */
+.badge{margin:0;display:inline-flex;align-self:flex-start;align-items:center;gap:10px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(190,110,170,.55);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#F2D6EA;background:rgba(5,5,7,.5)}
+.live{width:8px;height:8px;border-radius:50%;background:#D86BB8;box-shadow:0 0 10px #D86BB8;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+
+/* forms */
+.card{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(8,8,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.two{display:flex;flex-wrap:wrap;gap:12px}
+.fld{flex:1 1 200px;display:flex;flex-direction:column;gap:8px}
+.fld label,legend{font-size:15px;font-weight:500;color:var(--t3)}
+.field{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,14,.72);color:var(--text);font-family:var(--font-ui);font-stretch:semi-condensed;font-size:16px;line-height:1.4;outline:none;transition:border-color .2s,box-shadow .3s}
+.field::placeholder{color:#8E8899}
+.field:focus{border-color:#A04C8C;box-shadow:0 0 0 3px rgba(160,76,140,.22),0 0 24px rgba(160,76,140,.18)}
+textarea.field{min-height:120px;resize:vertical}
+fieldset{margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.route{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--t3);font-family:inherit;font-stretch:inherit;font-weight:500;font-size:15px;line-height:1;cursor:pointer;background:rgba(10,10,14,.6);transition:all .2s}
+.chip:hover,.route:hover{border-color:rgba(255,255,255,.45);color:#fff}
+.chip.on{background:var(--text);border-color:var(--text);color:var(--bg)}
+.route.on{background:var(--accent);border-color:#9A4A88;color:#fff;box-shadow:0 0 20px var(--accent-glow)}
+.sr{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.formfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.formfoot p{margin:0;font-size:14px;color:#8E8899}
+.done{padding:28px;border:1px solid rgba(190,110,170,.55);border-radius:16px;background:rgba(8,8,12,.86);display:flex;flex-direction:column;gap:10px;box-shadow:0 0 50px rgba(150,60,130,.18)}
+.done .big{margin:0;font-weight:700;font-size:36px;text-transform:uppercase}
+.done p{margin:0;font-size:17px;line-height:1.6;color:var(--t3)}
+[hidden]{display:none!important}
+
+/* footer */
+footer{max-width:1360px;margin:0 auto;padding:64px var(--pad) 48px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;background:var(--bg);position:relative}
+footer .fw{margin:0;font-weight:800;font-size:clamp(56px,8vw,120px);line-height:.9;letter-spacing:.02em;text-shadow:0 0 40px rgba(255,111,142,.2)}
+footer .small{margin:0;font-size:15px;color:var(--t4)}
+footer .links{display:flex;flex-wrap:wrap;gap:28px;font-size:16px}
+
+/* cursor halo */
+.halo{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;pointer-events:none;z-index:50;
+  border:1px solid rgba(255,200,170,.55);box-shadow:0 0 18px rgba(255,130,80,.3),inset 0 0 12px rgba(150,120,255,.25);
+  mix-blend-mode:screen;opacity:0;transition:opacity .4s,width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),border-color .3s;will-change:transform}
+.halo.show{opacity:1}
+.halo.link{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:rgba(214,120,190,.95)}
+.halo.hold{width:18px;height:18px;margin:-9px 0 0 -9px;border-color:#fff;box-shadow:0 0 30px rgba(255,200,220,.9),0 0 80px rgba(255,111,142,.6)}
+@media (pointer:coarse){.halo{display:none}}
+
+@supports (height:100svh){:root{--stage:min(100svh,1000px)}}
+@media (max-width:860px){
+  .navlinks,.spacer{display:none}
+  .col{flex-basis:100%}
+  .lead{text-shadow:0 0 14px #050507,0 0 30px #050507}
+}
+@media (max-width:420px){ nav .btn-sm{padding:0 14px;font-size:14px} .grid4 div{padding:14px;font-size:16px} .card{padding:18px} }
+@media (max-height:560px) and (orientation:landscape){ .hero{gap:16px;padding-top:70px} .hint{display:none} }
+@media (min-width:1800px){ .sec,nav,footer{max-width:1600px} }
+/* cinematic intro: fade up from black */
+.fadein{position:fixed;inset:0;background:#000;z-index:100;pointer-events:none;animation:fadeup 2.2s cubic-bezier(.4,0,.2,1) .15s forwards}
+@keyframes fadeup{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto} .fadein{animation-duration:.01s}
+  .btn,.chip,.route{transition:none}.live,.hero .title,.hint span{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="fadein" aria-hidden="true"></div>
+<div class="halo" aria-hidden="true"></div>
+<main>
+  <div class="stage" aria-hidden="true"><canvas id="cosmos"></canvas></div>
+
+  <div class="content">
+    <header>
+      <nav aria-label="Main">
+        <a class="wordmark narrow" href="#top">PRONOIA</a>
+        <div class="navlinks">
+          <a class="navlink" href="#why">About</a>
+          <a class="navlink" href="#film">Our first film</a>
+          <a class="navlink" href="#join">Community</a>
+          <a class="navlink" href="#work">Work with us</a>
+        </div>
+        <a class="btn btn-p btn-sm" href="https://www.youtube.com/" target="_blank" rel="noopener">Watch on YouTube</a>
+      </nav>
+    </header>
+
+    <section id="top">
+      <div class="marker" data-scene="dust" data-shape="7" data-side="0" data-scale="1" style="top:0"></div>
+      <div class="marker" data-scene="glass" data-shape="6" data-side="0" data-scale="1.4" style="top:calc(var(--stage) * .75)"></div>
+      <div class="hero">
+        <h1><span class="eyebrow">Project</span><span class="title narrow">PRONOIA</span></h1>
+        <p class="sub">Original films from Dubai, and the story of how each one gets made.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn btn-p" href="https://www.youtube.com/" target="_blank" rel="noopener"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Watch on Mo Creations</a>
+          <a class="btn btn-g" href="#join">Join the community</a>
+        </div>
+        <p class="hint">Move to scatter · Hold to gather · Scroll<span></span></p>
+      </div>
+    </section>
+
+    <section id="why" class="sec" data-scene="why" data-shape="0" data-side="-1" data-scale="1.15">
+      <div class="spacer"></div>
+      <div class="col">
+        <h2 class="h2 narrow">We started PRONOIA to build something of our own.</h2>
+        <p class="lead">Working together lets us attempt ideas that would be hard to pull off alone. Sharing the work gives each filmmaker a chance to become known for their craft, and to build a career around it.</p>
+        <div class="def">
+          <p class="word narrow">pro·noi·a <span>(n.)</span></p>
+          <p>The expectation that support, connection and possibility exist all around you. It shapes how we work with each other, and how we welcome people who are just finding their way into film.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" data-scene="made" data-shape="2" data-side="1" data-scale="1.15">
+      <div class="col" style="max-width:610px">
+        <h2 class="h2 narrow">If a scene makes you hold your breath, you already want to know how it was made.</h2>
+        <p class="lead">We follow an idea through the creative risks, the attempts that fell short and the decision that finally made it work.</p>
+        <div class="grid4"><div>Original films</div><div>Visual experiments</div><div>Challenges</div><div>Breakdowns</div></div>
+        <p class="muted">We might trace the tension in a scene back to the moment an editor cut the music. A film lover hears it again with fresh ears. A filmmaker learns a technique. Both get to know the editor.</p>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section id="film" class="sec" data-scene="film" data-shape="1" data-side="-1" data-scale="1.15">
+      <div class="spacer"></div>
+      <div class="col">
+        <p class="badge"><span class="live" aria-hidden="true"></span>In production</p>
+        <h2 class="h2 narrow">Our first film is being made right now.</h2>
+        <p class="lead">And we’re filming how it gets made. Follow the production on Mo Creations, our YouTube channel, and meet the filmmakers through the decisions they make, the risks they take and the way they work together.</p>
+        <div class="row">
+          <a class="btn btn-p" href="https://www.youtube.com/" target="_blank" rel="noopener"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Follow on YouTube</a>
+          <a class="btn btn-g" href="#join">Get the link on release day</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="sec" data-scene="join" data-shape="4" data-side="1" data-scale="1.15">
+      <div class="col">
+        <h2 class="h2 narrow">Hear from the filmmakers.</h2>
+        <p class="lead">A direct link when a new film or episode is ready. An occasional look behind the scenes. A way to ask the people who made it a question.</p>
+        <form id="joinForm" class="card">
+          <div class="two">
+            <div class="fld"><label for="j-name">Name</label><input id="j-name" class="field" type="text" name="name" autocomplete="name" required></div>
+            <div class="fld"><label for="j-email">Email</label><input id="j-email" class="field" type="email" name="email" autocomplete="email" required></div>
+          </div>
+          <fieldset>
+            <legend>What are you interested in?</legend>
+            <div class="chips" id="interests"></div>
+          </fieldset>
+          <div class="formfoot">
+            <p>Every email has an unsubscribe link.</p>
+            <button class="btn btn-p" type="submit" style="min-height:48px;padding:0 26px;font-size:16px">Join</button>
+          </div>
+        </form>
+        <div id="joinDone" class="done" role="status" hidden>
+          <p class="big narrow">You’re in, <span data-k="name"></span>.</p>
+          <p>A welcome email with our latest work is on its way to <span data-k="email"></span>. Reply to it with anything. It reaches the team.</p>
+        </div>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section id="work" class="sec" data-scene="work" data-shape="5" data-side="-1" data-scale="1.15" style="padding-bottom:120px">
+      <div class="spacer"></div>
+      <div class="col" style="max-width:630px">
+        <h2 class="h2 narrow">Bring us a project.</h2>
+        <p class="lead">Original production, editing, colour, sound, visual effects and the campaign around a film, for clients in Dubai and abroad.</p>
+        <form id="workForm" class="card">
+          <div role="group" aria-label="What would you like to do?" class="chips" id="routes"></div>
+          <div class="two">
+            <div class="fld"><label for="w-name">Name</label><input id="w-name" class="field" type="text" name="name" autocomplete="name" required></div>
+            <div class="fld"><label for="w-email">Reply email</label><input id="w-email" class="field" type="email" name="email" autocomplete="email" required></div>
+          </div>
+          <div class="fld" id="extraWrap"><label for="w-extra" id="extraLabel"></label><input id="w-extra" class="field" type="text" name="extra"></div>
+          <div class="fld"><label for="w-msg" id="msgLabel"></label><textarea id="w-msg" class="field" name="message" required></textarea></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-p" type="submit" style="min-height:48px;padding:0 26px;font-size:16px">Send enquiry</button></div>
+        </form>
+        <div id="workDone" class="done" role="status" hidden>
+          <p class="big narrow">Received. Thank you, <span data-k="name"></span>.</p>
+          <p>Your <span data-k="route"></span> enquiry is with the team. We’ll reply to <span data-k="email"></span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <p class="fw narrow">PRONOIA</p>
+        <p class="small">Project PRONOIA · Original films from Dubai</p>
+      </div>
+      <div class="links">
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener">Mo Creations on YouTube</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:hello@example.com">[HELLO@YOURDOMAIN]</a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+/* ------------------------------------------------------------------ forms */
+(function () {
+  var interests = ['Original films', 'Learning the craft', 'Behind-the-scenes stories', 'Creative opportunities', 'Collaboration'];
+  var box = document.getElementById('interests');
+  interests.forEach(function (label) {
+    var l = document.createElement('label'); l.className = 'chip';
+    var i = document.createElement('input'); i.type = 'checkbox'; i.className = 'sr'; i.name = 'interest'; i.value = label;
+    i.addEventListener('change', function () { l.classList.toggle('on', i.checked); });
+    l.appendChild(i); l.appendChild(document.createTextNode(label)); box.appendChild(l);
+  });
+  function fill(el, data) { el.querySelectorAll('[data-k]').forEach(function (s) { s.textContent = data[s.getAttribute('data-k')] || ''; }); }
+  document.getElementById('joinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, d = { name: f.name.value.trim(), email: f.email.value.trim() };
+    f.hidden = true; var done = document.getElementById('joinDone'); fill(done, d); done.hidden = false;
+  });
+
+  var routes = [
+    { id: 'hire', label: 'Hire PRONOIA', msgLabel: 'Your project', msgHint: 'The goal, the timing, and the production, post-production or campaign support you need', extraLabel: 'Timing', extraHint: 'e.g. shooting in March, delivery in April', extraType: 'text' },
+    { id: 'brand', label: 'Brand partnership', msgLabel: 'The collaboration you have in mind', msgHint: 'Your audience, and the kind of collaboration or support you have in mind', extraLabel: 'Brand or company', extraHint: '', extraType: 'text' },
+    { id: 'collab', label: 'Creative collaboration', msgLabel: 'Your skill or idea', msgHint: 'What you do, and the idea you want to explore with us', extraLabel: 'Link to your work (optional)', extraHint: 'https://', extraType: 'url' },
+    { id: 'general', label: 'General enquiry', msgLabel: 'Your question', msgHint: 'Ask us anything', extraLabel: '', extraHint: '', extraType: 'text' }
+  ];
+  var current = routes[0], rbox = document.getElementById('routes'), btns = [];
+  function pick(r) {
+    current = r;
+    btns.forEach(function (b) { var on = b._r === r; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var ew = document.getElementById('extraWrap'), ex = document.getElementById('w-extra');
+    ew.hidden = !r.extraLabel; document.getElementById('extraLabel').textContent = r.extraLabel;
+    ex.type = r.extraType; ex.placeholder = r.extraHint;
+    document.getElementById('msgLabel').textContent = r.msgLabel;
+    document.getElementById('w-msg').placeholder = r.msgHint;
+  }
+  routes.forEach(function (r) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'route'; b.textContent = r.label; b._r = r;
+    b.addEventListener('click', function () { pick(r); }); rbox.appendChild(b); btns.push(b);
+  });
+  pick(current);
+  document.getElementById('workForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, d = { name: f.name.value.trim(), email: f.email.value.trim(), route: current.label };
+    f.hidden = true; var done = document.getElementById('workDone'); fill(done, d); done.hidden = false;
+  });
+})();
+
+/* ------------------------------------------------------------------ cursor halo */
+(function () {
+  var halo = document.querySelector('.halo'); if (!halo || matchMedia('(pointer:coarse)').matches) return;
+  var x = -100, y = -100, hx = -100, hy = -100, shown = false;
+  addEventListener('pointermove', function (e) {
+    x = e.clientX; y = e.clientY;
+    if (!shown) { hx = x; hy = y; shown = true; halo.classList.add('show'); }
+    var t = e.target; halo.classList.toggle('link', !!(t.closest && t.closest('a,button,label,input,textarea')));
+  }, { passive: true });
+  addEventListener('pointerdown', function (e) { var t = e.target; if (!(t.closest && t.closest('a,button,input,textarea,select,label,form'))) halo.classList.add('hold'); });
+  addEventListener('pointerup', function () { halo.classList.remove('hold'); });
+  document.documentElement.addEventListener('pointerleave', function () { halo.classList.remove('show'); shown = false; });
+  (function loop() { hx += (x - hx) * 0.22; hy += (y - hy) * 0.22; halo.style.transform = 'translate3d(' + hx + 'px,' + hy + 'px,0)'; requestAnimationFrame(loop); })();
+})();
+
+/* ------------------------------------------------------------------ cosmos: particles */
+(function () {
+  var canvas = document.getElementById('cosmos');
+  var gl = canvas.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
+  if (!gl) { canvas.style.background = 'radial-gradient(circle at 50% 45%, #1a0d1a, #050507 60%)'; return; }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = Math.min(screen.width, screen.height) < 700 || matchMedia('(pointer:coarse)').matches;
+  var N = mobile ? 140000 : 420000;         // spec: 24,000 — now 420k on desktop, simulated on the GPU
+  var TW = 2048, TH = Math.ceil(N / TW);
+  var NSTAR = mobile ? 1400 : 3200;
+  var DUST = 7, GLASS = 6;
+  var params = { force: 1, size: 1, glow: 1, leak: 0.85 };
+
+  /* ---------- shape artwork, drawn then sampled into particles ---------- */
+  var S = 640;
+  function makeCtx() { var c = document.createElement('canvas'); c.width = c.height = S; return c.getContext('2d', { willReadFrequently: true }); }
+  function grad(ctx) {
+    var g = ctx.createLinearGradient(560, 80, 90, 600);
+    g.addColorStop(0, '#7C8BFF'); g.addColorStop(0.38, '#9C6CE8'); g.addColorStop(0.68, '#F0629A'); g.addColorStop(1, '#FF9A6E'); return g;
+  }
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function strokeFill(ctx, fa) { ctx.save(); ctx.globalAlpha = Math.min(0.6, (fa == null ? 0.28 : fa) * 1.45); ctx.fill(); ctx.restore(); ctx.stroke(); }
+  function circle(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+  function hi(ctx, fn) { ctx.save(); ctx.strokeStyle = ctx.fillStyle = '#FFF4F0'; fn(); ctx.restore(); }
+
+  var draw = [
+    function lens(ctx) {
+      ctx.lineWidth = 9;
+      rr(ctx, 110, 250, 40, 140, 8); strokeFill(ctx, 0.2);
+      rr(ctx, 150, 225, 250, 190, 18); strokeFill(ctx, 0.22);
+      rr(ctx, 395, 185, 110, 270, 22); strokeFill(ctx, 0.25);
+      ctx.lineWidth = 3.5; for (var x = 240; x <= 360; x += 13) { ctx.beginPath(); ctx.moveTo(x, 236); ctx.lineTo(x, 404); ctx.stroke(); }
+      ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(200, 225); ctx.lineTo(200, 415); ctx.stroke(); ctx.beginPath(); ctx.moveTo(430, 185); ctx.lineTo(430, 455); ctx.stroke();
+      ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(505, 320, 34, 135, 0, 0, Math.PI * 2); strokeFill(ctx, 0.35);
+      ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(505, 320, 20, 95, 0, 0, Math.PI * 2); ctx.stroke();
+      hi(ctx, function () { ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(505, 320, 26, 112, 0, -2.2, -1.2); ctx.stroke(); });
+    },
+    function clapper(ctx) {
+      ctx.lineWidth = 9;
+      rr(ctx, 130, 270, 380, 250, 16); strokeFill(ctx, 0.2);
+      ctx.lineWidth = 4; [340, 405, 465].forEach(function (y) { ctx.beginPath(); ctx.moveTo(150, y); ctx.lineTo(490, y); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(320, 340); ctx.lineTo(320, 465); ctx.stroke();
+      ctx.lineWidth = 9; rr(ctx, 130, 215, 380, 55, 8); ctx.stroke();
+      ctx.save(); ctx.beginPath(); rr(ctx, 130, 215, 380, 55, 8); ctx.clip();
+      for (var i = -1; i < 9; i++) { ctx.beginPath(); ctx.moveTo(130 + i * 50, 270); ctx.lineTo(155 + i * 50, 215); ctx.lineTo(180 + i * 50, 215); ctx.lineTo(155 + i * 50, 270); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+      ctx.save(); ctx.translate(135, 205); ctx.rotate(-0.36);
+      rr(ctx, 0, -55, 380, 55, 8); ctx.stroke(); ctx.beginPath(); rr(ctx, 0, -55, 380, 55, 8); ctx.clip();
+      for (var k = -1; k < 9; k++) { ctx.beginPath(); ctx.moveTo(k * 50, 0); ctx.lineTo(25 + k * 50, -55); ctx.lineTo(50 + k * 50, -55); ctx.lineTo(25 + k * 50, 0); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+      hi(ctx, function () { circle(ctx, 137, 207, 9); ctx.fill(); });
+    },
+    function camera(ctx) {
+      ctx.lineWidth = 9;
+      circle(ctx, 235, 190, 78); strokeFill(ctx, 0.18); circle(ctx, 375, 205, 64); strokeFill(ctx, 0.18);
+      ctx.lineWidth = 5; [[235, 190, 78], [375, 205, 64]].forEach(function (c) {
+        circle(ctx, c[0], c[1], 14); ctx.stroke();
+        for (var a = 0; a < 3; a++) { var an = a * 2.094 + 0.5; circle(ctx, c[0] + Math.cos(an) * c[2] * 0.55, c[1] + Math.sin(an) * c[2] * 0.55, c[2] * 0.2); ctx.stroke(); }
+      });
+      ctx.lineWidth = 9; rr(ctx, 160, 280, 285, 175, 18); strokeFill(ctx, 0.24);
+      rr(ctx, 110, 305, 50, 60, 8); strokeFill(ctx, 0.2);
+      ctx.beginPath(); ctx.moveTo(445, 320); ctx.lineTo(545, 290); ctx.lineTo(545, 445); ctx.lineTo(445, 415); ctx.closePath(); strokeFill(ctx, 0.25);
+      ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(545, 367, 14, 78, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(300, 455); ctx.lineTo(210, 580); ctx.moveTo(305, 455); ctx.lineTo(305, 590); ctx.moveTo(310, 455); ctx.lineTo(400, 580); ctx.stroke();
+      ctx.lineWidth = 4; rr(ctx, 190, 310, 90, 40, 6); ctx.stroke();
+      hi(ctx, function () { circle(ctx, 410, 305, 7); ctx.fill(); });
+    },
+    function light(ctx) {
+      ctx.lineWidth = 9;
+      ctx.save(); ctx.translate(320, 250); ctx.rotate(-0.25);
+      rr(ctx, -120, -85, 200, 170, 20); strokeFill(ctx, 0.22);
+      ctx.beginPath(); ctx.ellipse(95, 0, 26, 105, 0, 0, Math.PI * 2); strokeFill(ctx, 0.5);
+      ctx.beginPath(); ctx.moveTo(80, -100); ctx.lineTo(170, -160); ctx.moveTo(80, 100); ctx.lineTo(170, 160); ctx.stroke();
+      ctx.restore();
+      ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(310, 340); ctx.lineTo(310, 470); ctx.moveTo(310, 470); ctx.lineTo(220, 590); ctx.moveTo(310, 470); ctx.lineTo(400, 590); ctx.moveTo(310, 470); ctx.lineTo(310, 590); ctx.stroke();
+    },
+    function reel(ctx) {
+      ctx.lineWidth = 13; circle(ctx, 300, 290, 210); strokeFill(ctx, 0.16);
+      ctx.lineWidth = 6; circle(ctx, 300, 290, 190); ctx.stroke();
+      ctx.lineWidth = 8; circle(ctx, 300, 290, 38); strokeFill(ctx, 0.4);
+      for (var i = 0; i < 6; i++) { var a = i / 6 * Math.PI * 2 - 1.57; circle(ctx, 300 + Math.cos(a) * 118, 290 + Math.sin(a) * 118, 46); strokeFill(ctx, 0.1); }
+      ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(460, 425); ctx.bezierCurveTo(520, 500, 560, 540, 625, 560); ctx.moveTo(420, 462); ctx.bezierCurveTo(480, 540, 530, 590, 610, 615); ctx.stroke();
+      ctx.lineWidth = 3; for (var t = 0.1; t < 1; t += 0.12) { var bx = 440 + t * 180, by = 445 + t * 140 - Math.sin(t * 3.1) * 10; rr(ctx, bx - 7, by - 6, 14, 12, 2); ctx.stroke(); }
+      hi(ctx, function () { ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(300, 290, 200, 3.6, 4.3); ctx.stroke(); });
+    },
+    function chair(ctx) {
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(195, 120); ctx.lineTo(195, 590); ctx.moveTo(445, 120); ctx.lineTo(445, 590); ctx.stroke();
+      rr(ctx, 190, 140, 260, 90, 8); strokeFill(ctx, 0.45);
+      ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(150, 300); ctx.lineTo(490, 300); ctx.stroke();
+      rr(ctx, 190, 335, 260, 36, 6); strokeFill(ctx, 0.45);
+      ctx.beginPath(); ctx.moveTo(200, 375); ctx.lineTo(440, 585); ctx.moveTo(440, 375); ctx.lineTo(200, 585); ctx.stroke();
+      ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(195, 520); ctx.lineTo(445, 520); ctx.stroke();
+      ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(240, 185); ctx.lineTo(400, 185); ctx.stroke();
+      hi(ctx, function () { circle(ctx, 320, 480, 8); ctx.fill(); });
+    },
+    function glass(ctx) {
+      var g = ctx.createRadialGradient(320, 320, 20, 320, 320, 280);
+      g.addColorStop(0, '#B7A6FF'); g.addColorStop(0.5, '#9A86FF'); g.addColorStop(0.8, '#FF6F8E'); g.addColorStop(1, '#FFB27A');
+      ctx.strokeStyle = ctx.fillStyle = g;
+      ctx.lineWidth = 18; circle(ctx, 320, 320, 262); ctx.stroke();
+      ctx.lineWidth = 4; for (var i = 0; i < 120; i++) { var a = i / 120 * Math.PI * 2; ctx.beginPath(); ctx.moveTo(320 + Math.cos(a) * 228, 320 + Math.sin(a) * 228); ctx.lineTo(320 + Math.cos(a) * 247, 320 + Math.sin(a) * 247); ctx.stroke(); }
+      ctx.lineWidth = 7; circle(ctx, 320, 320, 212); ctx.stroke();
+      ctx.lineWidth = 5; circle(ctx, 320, 320, 168); ctx.stroke();
+      ctx.lineWidth = 4; circle(ctx, 320, 320, 122); ctx.stroke();
+      ctx.lineWidth = 3; circle(ctx, 320, 320, 78); ctx.stroke();
+      ctx.save(); ctx.globalAlpha = 0.24; circle(ctx, 320, 320, 205); ctx.fill(); ctx.restore();
+      ctx.lineWidth = 3; ctx.beginPath(); for (var h = 0; h <= 6; h++) { var b = h / 6 * Math.PI * 2 + 0.3; ctx[h ? 'lineTo' : 'moveTo'](320 + Math.cos(b) * 46, 320 + Math.sin(b) * 46); } ctx.stroke();
+      hi(ctx, function () { ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(320, 320, 188, 3.55, 4.35); ctx.stroke(); circle(ctx, 395, 225, 10); ctx.fill(); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(320, 320, 140, 3.75, 4.1); ctx.stroke(); });
+    }
+  ];
+
+  function sample(fn, photo, id) {
+    var ctx = makeCtx(); ctx.clearRect(0, 0, S, S);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle = grad(ctx);
+    fn(ctx);
+    var THR = photo ? 0.09 : 0.17, OFF = photo ? 0.05 : 0.12, PW = photo ? 1.25 : 1.6;
+    var d = ctx.getImageData(0, 0, S, S).data, cum = new Float32Array(S * S), tot = 0;
+    var minx = S, miny = S, maxx = 0, maxy = 0;
+    for (var i = 0, p = 0; i < S * S; i++, p += 4) {
+      var b = Math.max(d[p], d[p + 1], d[p + 2]) / 255 * d[p + 3] / 255;
+      if (b > THR) { tot += Math.pow(b - OFF, PW); var x = i % S, y = (i / S) | 0; if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y; }
+      cum[i] = tot;
+    }
+    var cx = (minx + maxx) / 2, cy = (miny + maxy) / 2, sc = 1 / Math.max(maxx - minx, maxy - miny);
+    var pos = new Float32Array(TW * TH * 2), col = new Uint8Array(TW * TH * 4);
+    for (var j = 0; j < N; j++) {
+      var u = Math.random() * tot, lo = 0, hi2 = S * S - 1;
+      while (lo < hi2) { var mid = (lo + hi2) >> 1; if (cum[mid] < u) lo = mid + 1; else hi2 = mid; }
+      var px = lo % S, py = (lo / S) | 0, q = lo * 4, a = d[q + 3] / 255 || 1;
+      var X = (px + Math.random() - cx) * sc, Y = (py + Math.random() - cy) * sc;
+      var r = d[q], g = d[q + 1], bl = d[q + 2], m = Math.max(r, g, bl) || 1, dim = 1;
+      if (!photo) {
+        if (Math.random() < 0.09) { var sa = (Math.random() - 0.5) * 2.4 - 0.35, sd = 0.01 + Math.pow(Math.random(), 2.2) * 0.14; X += Math.cos(sa) * sd; Y += Math.sin(sa) * sd; dim = 0.45 + Math.random() * 0.4; }
+      }
+      pos[j * 2] = X; pos[j * 2 + 1] = Y;
+      // rgb normalised to full chroma, alpha = brightness (the artwork's dim mesh vs bright rims)
+      col[j * 4] = r / m * 255; col[j * 4 + 1] = g / m * 255; col[j * 4 + 2] = bl / m * 255; col[j * 4 + 3] = Math.min(255, m * a * dim);
+    }
+    return { pos: pos, col: col };
+  }
+
+  /* ---------- GPU particle state: N particles simulated with transform feedback ---------- */
+  var seed = new Float32Array(N * 4), dust = new Float32Array(N * 4), dustCol = new Uint8Array(TW * TH * 4), state = new Float32Array(N * 4);
+  for (var j = 0; j < N; j++) {
+    var j4 = j * 4;
+    seed[j4] = Math.random(); seed[j4 + 1] = Math.random() * Math.PI * 2; seed[j4 + 2] = 0.7 + Math.pow(Math.random(), 5) * 2.6; seed[j4 + 3] = 0.6 + Math.random() * 2.2;
+    state[j4] = Math.random() * innerWidth; state[j4 + 1] = Math.random() * innerHeight;
+    var k = Math.random(), R0, A0, K, Wd, c;
+    if (k < 0.6) { K = 0; R0 = 0.3 + Math.pow(Math.random(), 1.8) * 1.15; A0 = Math.random() * 6.2832; var heat = Math.max(0, 1 - (R0 - 0.3) / 0.9); c = [1, 0.45 + heat * 0.5, Math.max(0, 0.55 + heat * 0.3 - (1 - heat) * 0.1), 0.25 + heat * 0.75]; }
+    else if (k < 0.76) { K = 1; R0 = 0.27 + (Math.random() - 0.5) * 0.035 * Math.random(); A0 = Math.random() * 6.2832; c = [1, 0.82, 0.78, 0.9]; }
+    else { K = 2; R0 = (Math.random() * 2 - 1) * 1.25; A0 = (Math.random() * 2 - 1) * 0.78; var v = Math.random(); c = [0.7 + v * 0.3, 0.65 + v * 0.2, 1, 0.15 + Math.random() * 0.35]; }
+    Wd = (K === 0 ? 0.22 / Math.pow(R0, 1.5) : K === 1 ? 0.05 : 0.01) * (0.85 + Math.random() * 0.3);
+    dust[j4] = R0; dust[j4 + 1] = A0; dust[j4 + 2] = K; dust[j4 + 3] = Wd;
+    dustCol[j4] = c[0] * 255; dustCol[j4 + 1] = c[1] * 255; dustCol[j4 + 2] = c[2] * 255; dustCol[j4 + 3] = c[3] * 255;
+  }
+
+  function texF(data) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG32F, TW, TH, 0, gl.RG, gl.FLOAT, data); nearest(); return t; }
+  function tex8(data) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, TW, TH, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); nearest(); return t; }
+  function nearest() { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); }
+  var posTex = [], colTex = [];
+  var dummyPos = texF(new Float32Array(TW * TH * 2));
+  colTex[DUST] = tex8(dustCol);
+
+  // Shapes 0–5 come from the reference artwork (3 × 2 grid: lens, clapper, camera / light, reel, chair).
+  // If the image can't load, the drawn fallbacks are used. Shape 6 (glass face-on) is generated.
+  var built = 0, art = null;
+  function cellDrawer(i) {
+    return function (ctx) {
+      var cw = art.width / 3, chh = art.height / 2, sx = (i % 3) * cw, sy = Math.floor(i / 3) * chh;
+      var kk = Math.min(S / cw, S / chh), dw = cw * kk, dh = chh * kk;
+      ctx.drawImage(art, sx, sy, cw, chh, (S - dw) / 2, (S - dh) / 2, dw, dh);
+    };
+  }
+  function buildNext() {
+    var usePhoto = art && built < 6;
+    var s = sample(usePhoto ? cellDrawer(built) : draw[built], usePhoto, built);
+    posTex[built] = texF(s.pos); colTex[built] = tex8(s.col); built++;
+    if (built < 7) setTimeout(buildNext, 0);
+  }
+  var img = new Image();
+  img.onload = function () { art = img; buildNext(); };
+  img.onerror = function () { buildNext(); };
+  fetch('assets/film-icons.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+    .then(function (b) { img.src = URL.createObjectURL(b); })
+    .catch(function () { img.src = 'assets/film-icons.webp'; });
+
+  /* ---------- GL programs ---------- */
+  function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }
+  function prog(vs, fs, tf) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); if (tf) gl.transformFeedbackVaryings(p, tf, gl.SEPARATE_ATTRIBS); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); return p; }
+  function U(p, names) { var o = {}; names.forEach(function (n) { o[n] = gl.getUniformLocation(p, n); }); return o; }
+
+  var pSim = prog(
+    '#version 300 es\nprecision highp float;precision highp sampler2D;\n' +
+    'in vec4 aState;in vec4 aSeed;in vec4 aDust;\n' +
+    'uniform sampler2D posA,posB,colA,colB;uniform int uTW;\n' +
+    'uniform float uDustA,uDustB,uTe,uTime,uSt,uK,uDamp,uBurst,uDrift,uAlpha,uForce,uHold,uR,uGR,uRing;\n' +
+    'uniform vec3 uCam;uniform vec4 uRot;uniform vec2 uMouse,uWake;\n' +
+    'out vec4 vState;out vec4 vColor;\n' +
+    'vec3 dustP(float zr,float ph){float r=aDust.x,a=aDust.y+aDust.w*uTime,k=aDust.z;' +
+    ' if(k<0.5){return vec3(cos(a)*r*1.05,sin(a)*r*0.2,sin(a)*r*0.35);}' +
+    ' if(k<1.5){return vec3(cos(a)*r*1.08,sin(a)*r*0.98-0.015,0.0);}' +
+    ' return vec3(r+sin(uTime*0.05+ph)*0.02,aDust.y+cos(uTime*0.04+ph*1.3)*0.02,zr*10.0);}\n' +
+    'void main(){ivec2 tc=ivec2(gl_VertexID%uTW,gl_VertexID/uTW);\n' +
+    ' float delay=aSeed.x,ph=aSeed.y,twk=aSeed.w;float zr=(fract(sin(ph*91.7)*4375.85)-0.5)*0.06;\n' +
+    ' float tp=clamp(uTe*1.7-delay*0.7,0.0,1.0);float e=tp*tp*(3.0-2.0*tp);\n' +
+    ' vec3 dp=dustP(zr,ph);\n' +
+    ' vec3 pa=uDustA>0.5?dp:vec3(texelFetch(posA,tc,0).xy,zr);vec3 pb=uDustB>0.5?dp:vec3(texelFetch(posB,tc,0).xy,zr);\n' +
+    ' vec3 p=mix(pa,pb,e);float dm=mix(uDustA,uDustB,e);\n' +
+    ' float bu=sin(e*3.14159)*uBurst;p+=vec3(cos(ph)*bu,sin(ph)*bu,sin(ph*1.7)*bu*0.6);\n' +
+    ' float dr=(0.0016+dm*0.004)*uDrift;p.xy+=vec2(sin(uTime*0.6+ph),cos(uTime*0.5+ph*1.3))*dr;\n' +
+    ' float X1=p.x*uRot.x+p.z*uRot.y,Z1=-p.x*uRot.y+p.z*uRot.x;float Y1=p.y*uRot.z-Z1*uRot.w,Z2=p.y*uRot.w+Z1*uRot.z;\n' +
+    ' float persp=1.0/(1.0-Z2*0.5);vec2 tgt=uCam.xy+vec2(X1,Y1)*uCam.z*persp;\n' +
+    ' vec2 pos=aState.xy,vel=aState.zw;vel+=(tgt-pos)*uK;\n' +
+    ' vec2 dd=pos-uMouse;float d2=dot(dd,dd);float light=0.0;float R2=uR*uR;\n' +
+    ' if(d2<max(R2*4.0,uGR*uGR)&&d2>0.01){float d=sqrt(d2);vec2 n=dd/d;\n' +
+    '  float g=exp(-d2/(R2*0.55))*uForce*(1.0-uHold);\n' +
+    '  vel+=(vec2(n.x*3.0-n.y*1.5,n.y*3.0+n.x*1.5)*g+uWake*g*0.22)*uSt;\n' +
+    '  if(uHold>0.01&&d<uGR){float fall=1.0-d/uGR,toRing=(uRing-d)/uGR;vel+=vec2(n.x*toRing*3.2-n.y*fall*2.6,n.y*toRing*3.2+n.x*fall*2.6)*uHold*uForce*uSt;light=fall*fall*uHold*0.9;}\n' +
+    '  light+=exp(-d2/(R2*1.1))*0.35;}\n' +
+    ' vel*=uDamp;pos+=vel*uSt;\n' +
+    ' vec4 c=mix(texelFetch(colA,tc,0),texelFetch(colB,tc,0),e);\n' +
+    ' float spd=min(length(vel)*0.07,1.0)+light;float tw=0.82+0.18*sin(uTime*twk+ph*3.0);\n' +
+    ' vState=vec4(pos,vel);vColor=vec4(c.rgb+vec3(0.9,0.75,0.85)*spd,(0.12+c.a*0.95+spd*0.6)*persp*uAlpha*tw);\n' +
+    ' gl_Position=vec4(2.0,2.0,0.0,1.0);gl_PointSize=1.0;}',
+    '#version 300 es\nprecision lowp float;out vec4 o;void main(){o=vec4(0.0);}',
+    ['vState', 'vColor']);
+  var uSim = U(pSim, ['posA', 'posB', 'colA', 'colB', 'uTW', 'uDustA', 'uDustB', 'uTe', 'uTime', 'uSt', 'uK', 'uDamp', 'uBurst', 'uDrift', 'uAlpha', 'uForce', 'uHold', 'uR', 'uGR', 'uRing', 'uCam', 'uRot', 'uMouse', 'uWake']);
+
+  var pPart = prog(
+    '#version 300 es\nin vec4 aState;in vec4 aCol;in vec4 aSeed;uniform vec2 uRes;uniform float uPx;out vec4 vCol;' +
+    'void main(){vec2 c=aState.xy/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0.0,1.0);gl_PointSize=aSeed.z*uPx*(1.0+aCol.a*0.4);vCol=aCol;}',
+    '#version 300 es\nprecision highp float;in vec4 vCol;uniform float uGain;out vec4 o;' +
+    'void main(){vec2 d=gl_PointCoord-0.5;float r2=dot(d,d)*4.0;if(r2>1.0)discard;float core=exp(-r2*12.0);float halo=exp(-r2*3.0)*0.18;' +
+    'vec3 hot=mix(vCol.rgb,vec3(1.0,0.96,0.94),core*core*0.18);o=vec4(hot*(core*1.3+halo)*vCol.a*uGain,1.0);}');
+  var uPart = U(pPart, ['uRes', 'uPx', 'uGain']);
+
+  /* ---------- buffers: ping-pong state, colour written by the sim ---------- */
+  var L = { simState: gl.getAttribLocation(pSim, 'aState'), simSeed: gl.getAttribLocation(pSim, 'aSeed'), simDust: gl.getAttribLocation(pSim, 'aDust'),
+            rState: gl.getAttribLocation(pPart, 'aState'), rCol: gl.getAttribLocation(pPart, 'aCol'), rSeed: gl.getAttribLocation(pPart, 'aSeed') };
+  function buf(data, usage) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage); return b; }
+  function attr(loc, b) { if (loc < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0); }
+  var bState = [buf(state, gl.DYNAMIC_COPY), buf(state, gl.DYNAMIC_COPY)], bColor = buf(N * 16, gl.DYNAMIC_COPY);
+  var bSeed = buf(seed, gl.STATIC_DRAW), bDust = buf(dust, gl.STATIC_DRAW);
+  var simVao = [], drawVao = [];
+  for (var v = 0; v < 2; v++) {
+    simVao[v] = gl.createVertexArray(); gl.bindVertexArray(simVao[v]); attr(L.simState, bState[v]); attr(L.simSeed, bSeed); attr(L.simDust, bDust);
+    drawVao[v] = gl.createVertexArray(); gl.bindVertexArray(drawVao[v]); attr(L.rState, bState[v]); attr(L.rCol, bColor); attr(L.rSeed, bSeed);
+  }
+  gl.bindVertexArray(null);
+  var tfo = gl.createTransformFeedback(), cur = 0;
+  // adaptive quality: drop particle count if frames are slow
+  var noAdapt = /[?&]full\b/.test(location.search);
+  var count = N, perf = { t: 0, n: 0, checks: 0 };
+  seed = dust = state = null;
+  var pStar = prog(
+    '#version 300 es\nin vec4 aStar;uniform vec2 uRes;uniform float uScroll,uTime,uPx;uniform vec2 uPar;out float vA;out vec3 vC;' +
+    'void main(){float dep=aStar.z;vec2 p=vec2(aStar.x*uRes.x,aStar.y*uRes.y);p.y=mod(p.y-uScroll*dep*0.12,uRes.y);p+=uPar*dep*28.0;' +
+    'vec2 c=p/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0.0,1.0);float tw=0.55+0.45*sin(uTime*(0.6+aStar.w*2.4)+aStar.w*90.0);' +
+    'vA=(0.12+dep*0.6)*tw;gl_PointSize=(0.8+dep*1.9)*uPx*(1.0+step(0.985,aStar.w)*2.2);vC=mix(vec3(0.75,0.8,1.0),vec3(1.0,0.85,0.8),fract(aStar.w*7.0));}',
+    '#version 300 es\nprecision highp float;in float vA;in vec3 vC;out vec4 o;' +
+    'void main(){vec2 d=gl_PointCoord-0.5;float r2=dot(d,d)*4.0;float a=exp(-r2*9.0)+exp(-r2*2.0)*0.15;' +
+    'float sp=max(0.0,1.0-abs(d.x)*14.0)*max(0.0,1.0-abs(d.y)*2.0)+max(0.0,1.0-abs(d.y)*14.0)*max(0.0,1.0-abs(d.x)*2.0);' +
+    'o=vec4(vC*(a+sp*0.25)*vA,1.0);}');
+  var uStar = U(pStar, ['uRes', 'uScroll', 'uTime', 'uPx', 'uPar']);
+  var aStarLoc = gl.getAttribLocation(pStar, 'aStar');
+
+  var FSV = '#version 300 es\nout vec2 vUv;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUv=p;gl_Position=vec4(p*2.0-1.0,0.0,1.0);}';
+  var pDown = prog(FSV, '#version 300 es\nprecision highp float;in vec2 vUv;uniform sampler2D t;uniform vec2 px;uniform float thr;out vec4 o;' +
+    'void main(){vec3 c=texture(t,vUv+px*vec2(-1,-1)).rgb+texture(t,vUv+px*vec2(1,-1)).rgb+texture(t,vUv+px*vec2(-1,1)).rgb+texture(t,vUv+px*vec2(1,1)).rgb;c*=0.25;' +
+    'float l=max(c.r,max(c.g,c.b));c*=smoothstep(thr,thr+0.25,l);o=vec4(c,1.0);}');
+  var uDown = U(pDown, ['t', 'px', 'thr']);
+  var pBlur = prog(FSV, '#version 300 es\nprecision highp float;in vec2 vUv;uniform sampler2D t;uniform vec2 dir;out vec4 o;' +
+    'void main(){vec3 c=texture(t,vUv).rgb*0.2270270270;' +
+    'c+=(texture(t,vUv+dir*1.3846153846).rgb+texture(t,vUv-dir*1.3846153846).rgb)*0.3162162162;' +
+    'c+=(texture(t,vUv+dir*3.2307692308).rgb+texture(t,vUv-dir*3.2307692308).rgb)*0.0702702703;o=vec4(c,1.0);}');
+  var uBlur = U(pBlur, ['t', 'dir']);
+  var pComp = prog(FSV, '#version 300 es\nprecision highp float;in vec2 vUv;uniform sampler2D s,b1,b2,b3,b4;uniform float uTime,uBloom,uNarrow,uScroll,uLeak;uniform vec2 uRes,uM;out vec4 o;' +
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+    'float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=0.5;}return v;}' +
+    'void main(){vec2 asp=vec2(uRes.x/uRes.y,1.0);vec2 q=vUv*asp;' +
+    'vec2 ca=(vUv-0.5)*0.0025;vec3 c=vec3(texture(s,vUv+ca).r,texture(s,vUv).g,texture(s,vUv-ca).b);' +
+    'c+=texture(b1,vUv).rgb*0.85*uBloom+texture(b2,vUv).rgb*0.75*uBloom+texture(b3,vUv).rgb*0.9*uBloom;' +
+    'c+=texture(b4,vUv).rgb*vec3(0.55,0.62,1.0)*0.55*uBloom;' +
+    /* light leak: warm diagonal streaks from the top, teal glow low right, drifting with time and scroll */
+    'float sc=uScroll/max(uRes.y,1.0);float tm=uTime*0.035;' +
+    'vec2 dirA=normalize(vec2(-0.62,-0.78));vec2 nrm=vec2(-dirA.y,dirA.x);vec2 org=vec2(0.62*asp.x+sin(sc*0.9)*0.25*asp.x,1.12);' +
+    'vec2 rel=q-org;float al=dot(rel,dirA),ac=dot(rel,nrm);' +
+    'float fade=exp(-max(al,0.0)*1.7)*smoothstep(-0.1,0.15,al);' +
+    'float w=fbm(vec2(al*1.4-tm,ac*3.0+sc*0.3));' +
+    'float s1=exp(-pow((ac-0.05-0.06*sin(tm*1.3+sc))/0.11,2.0));' +
+    'float s2=exp(-pow((ac-0.34+0.05*sin(tm*0.9+1.0+sc*0.7))/0.16,2.0));' +
+    'float s3=exp(-pow((ac+0.26-0.05*sin(tm*1.1+2.0))/0.09,2.0));' +
+    'float s4=exp(-pow((ac-0.62)/0.22,2.0))*0.6;' +
+    'vec3 leak=(vec3(1.0,0.22,0.05)*s1*1.2+vec3(1.0,0.45,0.08)*s2+vec3(1.0,0.72,0.22)*s3*0.7+vec3(0.7,0.12,0.06)*s4)*fade*pow(0.35+w*1.1,1.6);' +
+    'leak+=vec3(1.0,0.92,0.8)*exp(-dot(rel-dirA*0.18,rel-dirA*0.18)*60.0)*0.35;' +
+    'vec2 tq=q-vec2(asp.x*(0.98+0.04*sin(tm)),0.04+0.1*fract(sc*0.17));leak+=vec3(0.04,0.5,0.52)*exp(-dot(tq,tq)*7.0)*(0.5+w*0.6);' +
+    'vec2 rq=q-vec2(asp.x*0.92,0.32);leak+=vec3(0.9,0.25,0.12)*exp(-pow(dot(rq,normalize(vec2(0.8,-0.6))),2.0)*40.0-dot(rq,rq)*4.0)*0.45;' +
+    'float li=uLeak*mix(1.0,0.55,uNarrow);leak*=li;' +
+    'float ml=exp(-dot((vUv-uM)*asp,(vUv-uM)*asp)*18.0)*0.05;' +
+    'c+=leak+vec3(1.0,0.6,0.5)*ml;' +
+    'c=c/(1.0+c*0.62);c=pow(c,vec3(0.95));' +
+    'vec2 v=vUv-0.5;float vig=smoothstep(0.95,0.25,length(v*vec2(1.05,1.25)));c*=mix(0.35,1.0,vig);' +
+    'float lk=dot(leak,vec3(0.33));c+=(h(vUv*uRes+fract(uTime*7.0)*100.0)-0.5)*(0.035+lk*0.22);' +
+    'o=vec4(vec3(0.0196,0.0196,0.0275)+c,1.0);}');
+  var uComp = U(pComp, ['s', 'b1', 'b2', 'b3', 'b4', 'uLeak', 'uTime', 'uBloom', 'uNarrow', 'uRes', 'uM', 'uScroll']);
+
+  var starVao = gl.createVertexArray(); gl.bindVertexArray(starVao);
+  var stars = new Float32Array(NSTAR * 4);
+  for (var s = 0; s < NSTAR; s++) { stars[s * 4] = Math.random(); stars[s * 4 + 1] = Math.random(); stars[s * 4 + 2] = Math.pow(Math.random(), 2.5); stars[s * 4 + 3] = Math.random(); }
+  var bStar = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bStar); gl.bufferData(gl.ARRAY_BUFFER, stars, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(aStarLoc); gl.vertexAttribPointer(aStarLoc, 4, gl.FLOAT, false, 0, 0);
+  var emptyVao = gl.createVertexArray();
+  gl.bindVertexArray(null);
+
+  /* ---------- render targets (HDR when available) ---------- */
+  var hdr = !!gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_float_linear');
+  var IF = hdr ? gl.RGBA16F : gl.RGBA8, TY = hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+  function rt(w, h) {
+    var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, IF, w, h, 0, gl.RGBA, TY, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    return { t: t, f: f, w: w, h: h };
+  }
+  var T = null;
+  function freeT() { if (!T) return; Object.keys(T).forEach(function (k) { gl.deleteTexture(T[k].t); gl.deleteFramebuffer(T[k].f); }); }
+  function makeTargets(w, h) {
+    freeT();
+    var w2 = Math.max(1, w >> 1), h2 = Math.max(1, h >> 1), w4 = Math.max(1, w >> 2), h4 = Math.max(1, h >> 2), w8 = Math.max(1, w >> 3), h8 = Math.max(1, h >> 3);
+    T = { s: rt(w, h), a1: rt(w2, h2), b1: rt(w2, h2), a2: rt(w4, h4), b2: rt(w4, h4), a3: rt(w8, h8), b3: rt(w8, h8), a4: rt(w4, h8), b4: rt(w4, h8) };
+  }
+  function bindT(r) { gl.bindFramebuffer(gl.FRAMEBUFFER, r ? r.f : null); gl.viewport(0, 0, r ? r.w : canvas.width, r ? r.h : canvas.height); }
+  function tex(unit, t) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); }
+  function down(src, dst, thr) { bindT(dst); gl.useProgram(pDown); tex(0, src.t); gl.uniform1i(uDown.t, 0); gl.uniform2f(uDown.px, 0.5 / src.w, 0.5 / src.h); gl.uniform1f(uDown.thr, thr); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function blur(a, b, rad) {
+    gl.useProgram(pBlur); gl.uniform1i(uBlur.t, 0);
+    bindT(b); tex(0, a.t); gl.uniform2f(uBlur.dir, rad / a.w, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    bindT(a); tex(0, b.t); gl.uniform2f(uBlur.dir, 0, rad / a.h); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- input: smoothed cursor with velocity ---------- */
+  var mouse = { x: -9999, y: -9999, sx: -9999, sy: -9999, vx: 0, vy: 0, tx: 0, ty: 0, down: false, inside: false, hold: 0, energy: 0 };
+  function onMove(e) { var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (!mouse.inside) { mouse.sx = mouse.x; mouse.sy = mouse.y; } mouse.inside = true; }
+  function onLeave() { mouse.inside = false; mouse.down = false; }
+  function onDown(e) { var t = e.target; if (t && t.closest && t.closest('a,button,input,textarea,select,label,form')) return; onMove(e); mouse.down = true; }
+  addEventListener('pointermove', onMove, { passive: true });
+  addEventListener('pointerdown', onDown, { passive: true });
+  addEventListener('pointerup', function () { mouse.down = false; }, { passive: true });
+  addEventListener('pointercancel', onLeave, { passive: true });
+  document.documentElement.addEventListener('pointerleave', onLeave);
+  addEventListener('blur', onLeave);
+
+  function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function num(el, attr, d) { var v = el ? parseFloat(el.getAttribute(attr)) : NaN; return isNaN(v) ? d : v; }
+  var scenes = document.querySelectorAll('[data-scene]');
+  var cam = { cx: 0, cy: 0, scale: 0, init: false };
+  var W = 0, H = 0, dpr = 1, t0 = performance.now(), last = t0, visible = true;
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; last = performance.now(); });
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var st = dt * 60; // step scale relative to 60fps
+    var cw = canvas.clientWidth, ch = canvas.clientHeight; if (!cw || !ch) return;
+    var nd = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2);
+    if (cw !== W || ch !== H || nd !== dpr || !T) { W = cw; H = ch; dpr = nd; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); makeTargets(canvas.width, canvas.height); }
+    var time = (now - t0) / 1000;
+    var ready = built >= 7;
+    gl.bindVertexArray(null);
+
+    /* scroll → which two scenes */
+    var cr = canvas.getBoundingClientRect(), vc = cr.top + ch / 2, n = scenes.length, centers = [], k = 0, tt = 0;
+    for (var i = 0; i < n; i++) { var r = scenes[i].getBoundingClientRect(); centers.push(r.top + r.height / 2); }
+    if (vc <= centers[0]) { k = 0; } else if (vc >= centers[n - 1]) { k = n - 1; }
+    else for (var q = 0; q < n - 1; q++) if (vc >= centers[q] && vc < centers[q + 1]) { k = q; tt = (vc - centers[q]) / (centers[q + 1] - centers[q]); break; }
+    var te = smooth(0.28, 0.72, tt), k2 = Math.min(k + 1, n - 1);
+    var sA = scenes[k], sB = scenes[k2], A = num(sA, 'data-shape', 7), B = num(sB, 'data-shape', 7);
+    if (!ready) { A = B = DUST; te = 0; }
+    var aspect = W / H, portrait = aspect < 0.9;
+    var narrow = W < 860 || portrait;
+    var side = narrow ? 0 : num(sA, 'data-side', 0) + (num(sB, 'data-side', 0) - num(sA, 'data-side', 0)) * te;
+    var mul = num(sA, 'data-scale', 1) + (num(sB, 'data-scale', 1) - num(sA, 'data-scale', 1)) * te;
+    var base = narrow ? Math.min(W * 1.02, H * (portrait ? 0.5 : 0.66)) : Math.min(W * (aspect > 2.1 ? 0.38 : 0.43), H * 0.95);  // bigger objects than the spec
+    var tscale = Math.min(base * mul, H * 1.15);
+    var dustMix = (A === DUST ? 1 - te : 0) + (B === DUST ? te : 0);
+    if (dustMix > 0) tscale += (Math.max(tscale, W * 0.5, H * 0.75) - tscale) * dustMix;
+    var tcx = W / 2 + side * W * (aspect > 2.1 ? 0.22 : 0.25), tcy = H / 2 + (narrow && side === 0 && A !== GLASS && A !== DUST ? H * 0.06 : 0);
+    if (!cam.init) { cam.cx = tcx; cam.cy = tcy; cam.scale = tscale; cam.init = true; }
+    var ce = 1 - Math.pow(1 - 0.07, st);
+    cam.cx += (tcx - cam.cx) * ce; cam.cy += (tcy - cam.cy) * ce; cam.scale += (tscale - cam.scale) * ce;
+
+    /* cursor smoothing: critically damped follow + velocity for wake */
+    var psx = mouse.sx, psy = mouse.sy;
+    if (mouse.inside) { var mf = 1 - Math.pow(1 - 0.28, st); mouse.sx += (mouse.x - mouse.sx) * mf; mouse.sy += (mouse.y - mouse.sy) * mf; }
+    var nvx = mouse.inside ? (mouse.sx - psx) / Math.max(st, 0.01) : 0, nvy = mouse.inside ? (mouse.sy - psy) / Math.max(st, 0.01) : 0;
+    mouse.vx += (nvx - mouse.vx) * 0.35; mouse.vy += (nvy - mouse.vy) * 0.35;
+    var mspd = Math.sqrt(mouse.vx * mouse.vx + mouse.vy * mouse.vy);
+    mouse.energy += (Math.min(mspd / 25, 1) - mouse.energy) * 0.08;
+    mouse.hold += ((mouse.down ? 1 : 0) - mouse.hold) * (1 - Math.pow(1 - 0.06, st));
+    var mnx = mouse.inside ? (mouse.sx / W - 0.5) : 0, mny = mouse.inside ? (mouse.sy / H - 0.5) : 0;
+    var tf = 1 - Math.pow(1 - 0.04, st);
+    mouse.tx += (mnx - mouse.tx) * tf; mouse.ty += (mny - mouse.ty) * tf;
+    var sway = reduce ? 0 : Math.sin(time * 0.3) * 0.08;
+    var ry = mouse.tx * 0.42 + sway, rx = -mouse.ty * 0.32 + (reduce ? 0 : Math.sin(time * 0.21) * 0.03);
+    var cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+
+    /* clear scene */
+    bindT(T.s); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+
+    /* stars */
+    gl.useProgram(pStar); gl.bindVertexArray(starVao);
+    gl.uniform2f(uStar.uRes, W, H); gl.uniform1f(uStar.uScroll, scrollY); gl.uniform1f(uStar.uTime, reduce ? 0 : time); gl.uniform1f(uStar.uPx, dpr); gl.uniform2f(uStar.uPar, -mouse.tx, -mouse.ty);
+    gl.drawArrays(gl.POINTS, 0, NSTAR);
+
+    {
+      var dustMixL = dustMix;
+      var force = params.force, R = Math.max(110, Math.min(W, H) * 0.15), GR = R * 2.6;
+      var alphaMul = (narrow ? 0.6 : 1) * (1 - dustMixL * 0.3) * Math.min(1, 52000 / count) * 1.35;
+      var src = cur, dst = 1 - cur;
+      gl.useProgram(pSim);
+      var pa = A === DUST ? dummyPos : posTex[A], pb = B === DUST ? dummyPos : posTex[B];
+      tex(0, pa); tex(1, pb); tex(2, colTex[A]); tex(3, colTex[B]);
+      gl.uniform1i(uSim.posA, 0); gl.uniform1i(uSim.posB, 1); gl.uniform1i(uSim.colA, 2); gl.uniform1i(uSim.colB, 3);
+      gl.uniform1i(uSim.uTW, TW);
+      gl.uniform1f(uSim.uDustA, A === DUST ? 1 : 0); gl.uniform1f(uSim.uDustB, B === DUST ? 1 : 0); gl.uniform1f(uSim.uTe, te);
+      gl.uniform1f(uSim.uTime, reduce ? 0 : time); gl.uniform1f(uSim.uSt, st); gl.uniform1f(uSim.uK, 0.06 * st); gl.uniform1f(uSim.uDamp, Math.pow(0.85, st));
+      gl.uniform1f(uSim.uBurst, reduce ? 0 : 0.14); gl.uniform1f(uSim.uDrift, reduce ? 0 : 1); gl.uniform1f(uSim.uAlpha, alphaMul);
+      gl.uniform1f(uSim.uForce, force); gl.uniform1f(uSim.uHold, mouse.hold); gl.uniform1f(uSim.uR, R); gl.uniform1f(uSim.uGR, GR); gl.uniform1f(uSim.uRing, R * 0.55);
+      gl.uniform3f(uSim.uCam, cam.cx, cam.cy, cam.scale); gl.uniform4f(uSim.uRot, cY, sY, cX, sX);
+      gl.uniform2f(uSim.uMouse, mouse.inside ? mouse.sx : -99999, mouse.inside ? mouse.sy : -99999); gl.uniform2f(uSim.uWake, mouse.vx, mouse.vy);
+      gl.bindVertexArray(simVao[src]);
+      gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tfo);
+      gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, bState[dst]); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 1, bColor);
+      gl.enable(gl.RASTERIZER_DISCARD);
+      gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, count); gl.endTransformFeedback();
+      gl.disable(gl.RASTERIZER_DISCARD);
+      gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 1, null);
+      gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null);
+      cur = dst;
+
+      bindT(T.s); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(pPart); gl.bindVertexArray(drawVao[dst]);
+      gl.uniform2f(uPart.uRes, W, H); gl.uniform1f(uPart.uPx, dpr * params.size * (mobile ? 1.8 : 1.4)); gl.uniform1f(uPart.uGain, params.glow);
+      gl.drawArrays(gl.POINTS, 0, count);
+
+      // adaptive count: after warm-up, if average frame > 26ms, shed particles (never below 90k)
+      perf.t += dt; perf.n++;
+      if (perf.n >= 90) { var avg = perf.t / perf.n; if (!noAdapt && avg > 0.026 && count > 90000 && perf.checks < 6) count = Math.max(90000, Math.floor(count * 0.72)); perf.t = 0; perf.n = 0; perf.checks++; }
+    }
+    gl.disable(gl.BLEND); gl.bindVertexArray(emptyVao);
+
+    /* bloom: three octaves for that wide, filmic Interstellar glow */
+    down(T.s, T.a1, 0.2); blur(T.a1, T.b1, 1.0);
+    down(T.a1, T.a2, 0.0); blur(T.a2, T.b2, 1.2);
+    down(T.a2, T.a3, 0.0); blur(T.a3, T.b3, 1.5); blur(T.a3, T.b3, 2.5);
+    // anamorphic streak: very bright cores smeared horizontally
+    down(T.a1, T.a4, 0.55); gl.useProgram(pBlur); gl.uniform1i(uBlur.t, 0);
+    [2, 5, 11].forEach(function (rad) { bindT(T.b4); tex(0, T.a4.t); gl.uniform2f(uBlur.dir, rad / T.a4.w, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); bindT(T.a4); tex(0, T.b4.t); gl.uniform2f(uBlur.dir, rad * 1.6 / T.a4.w, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); });
+
+    bindT(null); gl.useProgram(pComp);
+    tex(0, T.s.t); tex(1, T.a1.t); tex(2, T.a2.t); tex(3, T.a3.t); tex(4, T.a4.t);
+    gl.uniform1i(uComp.s, 0); gl.uniform1i(uComp.b1, 1); gl.uniform1i(uComp.b2, 2); gl.uniform1i(uComp.b3, 3); gl.uniform1i(uComp.b4, 4); gl.uniform1f(uComp.uLeak, params.leak);
+    gl.uniform1f(uComp.uTime, reduce ? 0 : time); gl.uniform1f(uComp.uBloom, params.glow * (1 + mouse.hold * 0.25)); gl.uniform1f(uComp.uNarrow, narrow ? 1 : 0);
+    gl.uniform2f(uComp.uRes, canvas.width, canvas.height); gl.uniform1f(uComp.uScroll, scrollY);
+    gl.uniform2f(uComp.uM, mouse.inside ? mouse.sx / W : -5, mouse.inside ? 1 - mouse.sy / H : -5);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  requestAnimationFrame(frame);
+  window.PRONOIA = params; window.PRONOIA_info = function () { return { particles: count, max: N, shapes: built }; }; // tweak in console: PRONOIA.force / .size / .glow
+})();
+</script>
+</body>
+</html>
