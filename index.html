@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project PRONOIA — Home</title>
-<meta name="claude:search" content="A cinematic single-page website for a film collective, on a black ground with a warm, grainy light-leak glow. Hundreds of thousands of glowing particles drift as scattered dust, then form a lens, camera, clapperboard, spotlight, film reel and director's chair that morph as you scroll and swirl around the cursor. Includes a team section, a community signup form and a project enquiry form.">
+<meta name="claude:search" content="A cinematic single-page website for a film collective, on a black ground with a warm, grainy light-leak glow. Hundreds of thousands of glowing particles drift as scattered dust, then form a lens, camera, clapperboard, spotlight, film reel and director's chair that morph as you scroll and swirl around the cursor. Includes a showcase of work with filters, a team section, a community signup form and a project enquiry form.">
 <meta name="description" content="Original films from Dubai, and the story of how each one gets made.">
 <style>
 /*
@@ -42,8 +42,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .content{position:relative;z-index:1;margin-top:calc(-1 * var(--stage))}
 
 /* nav */
-header{position:sticky;top:0;z-index:5;height:0}
-nav{max-width:1360px;margin:0 auto;padding:clamp(14px,2.4vh,24px) var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(180deg,rgba(4,4,6,.85),rgba(4,4,6,0))}
+header{position:sticky;top:0;z-index:5;height:0;padding-top:clamp(10px,1.8vh,18px)}
+nav{width:min(1240px,calc(100% - 2 * var(--pad)));margin:0 auto;padding:6px 6px 6px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:999px;
+  background:rgba(16,13,20,.42);box-shadow:var(--glass-glow);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
 .wordmark{color:var(--text);text-decoration:none;font-size:17px;letter-spacing:.18em;font-weight:500}
 .wordmark:hover{color:#fff;text-shadow:0 0 18px rgba(255,170,200,.5)}
 .navlinks{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);font-size:13px;letter-spacing:.04em}
@@ -69,7 +70,8 @@ nav{max-width:1360px;margin:0 auto;padding:clamp(14px,2.4vh,24px) var(--pad);dis
 .sec{max-width:1360px;margin:0 auto;min-height:var(--stage);padding:clamp(80px,12vh,120px) var(--pad);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(24px,4vw,56px)}
 .col{flex:1 1 420px;max-width:520px;display:flex;flex-direction:column;gap:20px}
 .spacer{flex:1 1 420px}
-.h2{margin:0;font-size:clamp(38px,min(4.8vw,8vh),76px);line-height:.98;letter-spacing:0;text-transform:uppercase;text-wrap:balance;color:#fff;text-shadow:0 0 30px rgba(4,4,6,.9)}
+.h2{margin:0;font-size:clamp(38px,min(4.8vw,8vh),76px);line-height:.98;letter-spacing:0;text-transform:uppercase;text-wrap:balance;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.45)}
+.h2.long{font-size:clamp(32px,min(3.7vw,6.2vh),58px)}
 .lead{margin:0;font-size:clamp(14.5px,1.05vw,16px);line-height:1.7;color:var(--t2);max-width:46ch;text-shadow:0 0 18px rgba(4,4,6,.95)}
 .muted{margin:0;font-size:14px;line-height:1.7;color:var(--t4);max-width:46ch}
 .rule{width:44px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
@@ -81,8 +83,7 @@ nav{max-width:1360px;margin:0 auto;padding:clamp(14px,2.4vh,24px) var(--pad);dis
 .hero h1{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,14px);line-height:.86;text-transform:uppercase;font-weight:400}
 .hero .eyebrow{font-family:var(--font-ui);font-stretch:normal;font-size:11px;font-weight:400;letter-spacing:.45em;padding-left:.45em;color:var(--t2)}
 .hero .title{font-size:clamp(64px,min(16vw,27vh),256px);font-weight:300;letter-spacing:.015em;padding-left:.015em;color:#fff;
-  text-shadow:0 0 24px rgba(255,170,190,.28),0 0 80px rgba(160,120,255,.2);animation:breathe 8s ease-in-out infinite}
-@keyframes breathe{50%{text-shadow:0 0 32px rgba(255,180,200,.42),0 0 110px rgba(160,120,255,.3)}}
+  text-shadow:0 1px 1px rgba(0,0,0,.35),0 4px 22px rgba(0,0,0,.45)}
 .hero p.sub{margin:0;max-width:34ch;font-size:clamp(14.5px,1.15vw,17px);line-height:1.55;color:#E2DCE6;letter-spacing:.01em;text-shadow:0 0 20px rgba(4,4,6,.9)}
 
 /* definition */
@@ -128,10 +129,33 @@ legend{padding:0;margin-bottom:9px}
 .done p{margin:0;font-size:14px;line-height:1.7;color:var(--t3)}
 [hidden]{display:none!important}
 
+/* showcase */
+.sec.show{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:28px}
+.showhead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.showhead .lead{max-width:52ch}
+.filters{justify-content:center}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.work{position:relative;display:flex;flex-direction:column;gap:12px;padding:10px 10px 16px;border-radius:18px;background:var(--glass);box-shadow:var(--glass-glow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--text);text-decoration:none;transition:transform .5s var(--ease),box-shadow .4s,background .4s,opacity .4s}
+.work:hover{transform:translateY(-3px);background:rgba(255,255,255,.08);box-shadow:var(--glass-glow-h);color:#fff}
+.work.off{display:none}
+.frame{position:relative;aspect-ratio:2.39/1;border-radius:11px;overflow:hidden;background:#09080c}
+.frame::before{content:"";position:absolute;inset:-20%;background:var(--g);filter:blur(18px) saturate(120%);transform:scale(1.05);transition:transform 1.2s var(--ease)}
+.work:hover .frame::before{transform:scale(1.15) rotate(2deg)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,transparent 60%,rgba(0,0,0,.55)),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.55));}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 22px -2px rgba(170,70,150,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .4s var(--ease),background .3s}
+.work:hover .play{transform:scale(1.1);background:rgba(150,62,128,.55)}
+.play svg{width:12px;height:12px;margin-left:2px}
+.soon{position:absolute;right:10px;top:10px;z-index:2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#F2DCEC;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.work .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 6px}
+.work .t{margin:0;font-family:var(--font-narrow);font-stretch:condensed;font-size:19px;line-height:1.15}
+.work .k{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);white-space:nowrap}
+@media (max-width:980px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.reel{grid-template-columns:1fr}}
+
 /* team */
 .sec.flip{flex-direction:row-reverse}
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.member{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:var(--glass);box-shadow:var(--glass-glow);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:box-shadow .4s,background .4s,transform .4s var(--ease)}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.member{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;background:var(--glass);box-shadow:var(--glass-glow);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:box-shadow .4s,background .4s,transform .4s var(--ease)}
 .member:hover{background:rgba(255,255,255,.08);box-shadow:var(--glass-glow-h);transform:translateY(-2px)}
 .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-narrow);font-stretch:condensed;font-size:17px;letter-spacing:.02em;color:#fff;
   background:radial-gradient(circle at 30% 25%,rgba(255,200,235,.5),rgba(110,44,94,.55) 60%,rgba(40,16,40,.6));box-shadow:inset 0 1px 0 rgba(255,230,248,.35),0 0 18px -2px rgba(170,70,150,.55)}
@@ -139,11 +163,11 @@ legend{padding:0;margin-bottom:9px}
 .member .name{margin:0;font-family:var(--font-narrow);font-stretch:condensed;font-size:20px;line-height:1.1;color:#fff}
 .member .what{margin:0;font-size:12.5px;line-height:1.55;color:var(--t4)}
 .note{margin:0;font-size:12px;color:var(--t4)}
-@media (max-width:620px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:360px){.team{grid-template-columns:1fr}}
 
 /* footer */
 footer{max-width:1360px;margin:0 auto;padding:56px var(--pad) 40px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;background:var(--bg);position:relative}
-footer .fw{margin:0;font-size:clamp(48px,7vw,104px);line-height:.9;letter-spacing:.06em;font-weight:300;color:#fff;text-shadow:0 0 40px rgba(200,120,180,.18)}
+footer .fw{margin:0;font-size:clamp(48px,7vw,104px);line-height:.9;letter-spacing:.06em;font-weight:300;color:#fff}
 footer .small{margin:0;font-size:12px;letter-spacing:.04em;color:var(--t4)}
 footer .links{display:flex;flex-wrap:wrap;gap:24px;font-size:13px}
 footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color:#fff}
@@ -172,12 +196,12 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
   .col{flex-basis:100%;max-width:560px}
   .lead{text-shadow:0 0 14px #040406,0 0 30px #040406}
 }
-@media (max-width:420px){ nav .btn-sm{padding:0 13px;font-size:12px} .wordmark{font-size:15px;letter-spacing:.14em} .grid4 div{padding:12px 13px;font-size:13px} }
+@media (max-width:420px){ nav{padding-left:16px} nav .btn-sm{padding:0 13px;font-size:12px} .wordmark{font-size:15px;letter-spacing:.14em} .grid4 div{padding:12px 13px;font-size:13px} }
 @media (max-height:560px) and (orientation:landscape){ .hero{gap:12px;padding-top:64px} }
 @media (min-width:1800px){ .sec,nav,footer{max-width:1600px} }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto} .fadein{animation-duration:.01s}
-  .btn,.chip,.route{transition:none}.live,.hero .title{animation:none}
+  .btn,.chip,.route{transition:none}.live{animation:none}
   .rv{opacity:1;transform:none;filter:none;transition:none}
 }
 </style>
@@ -194,6 +218,7 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
         <a class="wordmark narrow" href="#top">PRONOIA</a>
         <div class="navlinks">
           <a class="navlink" href="#why">About</a>
+          <a class="navlink" href="#showcase">Our work</a>
           <a class="navlink" href="#film">Our first film</a>
           <a class="navlink" href="#team">Team</a>
           <a class="navlink" href="#join">Community</a>
@@ -205,7 +230,7 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
 
     <section id="top">
       <div class="marker" data-scene="dust" data-shape="7" data-side="0" data-scale="1" style="top:0"></div>
-      <div class="marker" data-scene="glass" data-shape="6" data-side="0" data-scale="0.62" style="top:calc(var(--stage) * .75)"></div>
+      <div class="marker" data-scene="glass" data-shape="6" data-side="0" data-scale="0.55" style="top:calc(var(--stage) * .75)"></div>
       <div class="hero">
         <h1 class="rv"><span class="eyebrow">Project</span><span class="title narrow">PRONOIA</span></h1>
         <p class="sub rv">Original films from Dubai, and the story of how each one gets made.</p>
@@ -216,7 +241,7 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
       </div>
     </section>
 
-    <section id="why" class="sec" data-scene="why" data-shape="0" data-side="-1" data-scale="1.15">
+    <section id="why" class="sec" data-scene="why" data-shape="0" data-side="-1" data-scale="1.12">
       <div class="spacer"></div>
       <div class="col">
         <h2 class="h2 narrow rv">We started PRONOIA to build something of our own.</h2>
@@ -228,9 +253,9 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
       </div>
     </section>
 
-    <section class="sec" data-scene="made" data-shape="2" data-side="1" data-scale="1.15">
+    <section class="sec" data-scene="made" data-shape="2" data-side="1" data-scale="1.12">
       <div class="col">
-        <h2 class="h2 narrow rv">If a scene makes you hold your breath, you already want to know how it was made.</h2>
+        <h2 class="h2 long narrow rv">If a scene makes you hold your breath, you already want to know how it was made.</h2>
         <p class="lead rv">We follow an idea through the creative risks, the attempts that fell short and the decision that finally made it work.</p>
         <div class="grid4 rv"><div>Original films</div><div>Visual experiments</div><div>Challenges</div><div>Breakdowns</div></div>
         <p class="muted rv">We might trace the tension in a scene back to the moment an editor cut the music. A film lover hears it again with fresh ears. A filmmaker learns a technique. Both get to know the editor.</p>
@@ -238,7 +263,17 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
       <div class="spacer"></div>
     </section>
 
-    <section id="film" class="sec" data-scene="film" data-shape="1" data-side="-1" data-scale="1.15">
+    <section id="showcase" class="sec show" data-scene="showcase" data-shape="7" data-side="0" data-scale="1">
+      <div class="showhead">
+        <h2 class="h2 narrow rv">Our work.</h2>
+        <p class="lead rv">Films, experiments, challenges and breakdowns, each one with the story of how it was made.</p>
+        <div class="chips filters rv" role="group" aria-label="Filter work" id="filters"></div>
+      </div>
+      <div class="reel rv" id="reel"></div>
+      <p class="note rv" style="text-align:center">These are placeholder slots. Each one becomes a real film or episode as it goes live on Mo Creations.</p>
+    </section>
+
+    <section id="film" class="sec" data-scene="film" data-shape="1" data-side="-1" data-scale="1.12">
       <div class="spacer"></div>
       <div class="col">
         <p class="badge rv"><span class="live" aria-hidden="true"></span>In production</p>
@@ -251,24 +286,23 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
       </div>
     </section>
 
-    <section id="team" class="sec" data-scene="team" data-shape="3" data-side="1" data-scale="1.1">
-      <div class="col" style="max-width:600px">
+    <section id="team" class="sec" data-scene="team" data-shape="3" data-side="1" data-scale="1.12">
+      <div class="col" style="max-width:540px">
         <h2 class="h2 narrow rv">Meet the team.</h2>
-        <p class="lead rv">PRONOIA is a small collective of filmmakers in Dubai. Each film is made by the people below, and the making-of shows how they work together.</p>
+        <p class="lead rv">Four filmmakers in Dubai, and no fixed roles. Every one of us does everything, and we swap seats from film to film. The making-of shows how that works.</p>
         <div class="team rv">
-          <article class="member"><div class="avatar">D</div><p class="role">Director</p><p class="name">[Name]</p><p class="what">Shapes the story and leads the set.</p></article>
-          <article class="member"><div class="avatar">P</div><p class="role">Producer</p><p class="name">[Name]</p><p class="what">Keeps the film possible: people, money, time.</p></article>
-          <article class="member"><div class="avatar">C</div><p class="role">Cinematographer</p><p class="name">[Name]</p><p class="what">Light, lenses and the way each frame feels.</p></article>
-          <article class="member"><div class="avatar">E</div><p class="role">Editor</p><p class="name">[Name]</p><p class="what">Finds the film in the footage.</p></article>
-          <article class="member"><div class="avatar">G</div><p class="role">Colourist</p><p class="name">[Name]</p><p class="what">Sets the mood of every shot in the grade.</p></article>
-          <article class="member"><div class="avatar">S</div><p class="role">Sound</p><p class="name">[Name]</p><p class="what">Dialogue, design and the music under it.</p></article>
+          <article class="member"><div class="avatar">1</div><p class="name">[Name]</p><p class="what">[One line about them]</p></article>
+          <article class="member"><div class="avatar">2</div><p class="name">[Name]</p><p class="what">[One line about them]</p></article>
+          <article class="member"><div class="avatar">3</div><p class="name">[Name]</p><p class="what">[One line about them]</p></article>
+          <article class="member"><div class="avatar">4</div><p class="name">[Name]</p><p class="what">[One line about them]</p></article>
         </div>
+        <p class="muted rv">Write, direct, shoot, edit, grade, mix: whoever the film needs, wherever they’re needed.</p>
         <p class="note rv">Names and photos are placeholders until the team profiles are ready.</p>
       </div>
       <div class="spacer"></div>
     </section>
 
-    <section id="join" class="sec flip" data-scene="join" data-shape="4" data-side="-1" data-scale="1.15">
+    <section id="join" class="sec flip" data-scene="join" data-shape="4" data-side="-1" data-scale="1.12">
       <div class="col">
         <h2 class="h2 narrow rv">Hear from the filmmakers.</h2>
         <p class="lead rv">A direct link when a new film or episode is ready. An occasional look behind the scenes. A way to ask the people who made it a question.</p>
@@ -294,7 +328,7 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
       <div class="spacer"></div>
     </section>
 
-    <section id="work" class="sec flip" data-scene="work" data-shape="5" data-side="1" data-scale="1.15" style="padding-bottom:120px">
+    <section id="work" class="sec flip" data-scene="work" data-shape="5" data-side="1" data-scale="1.12" style="padding-bottom:120px">
       <div class="spacer"></div>
       <div class="col" style="max-width:560px">
         <h2 class="h2 narrow rv">Bring us a project.</h2>
@@ -376,10 +410,41 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
   });
 })();
 
+/* ------------------------------------------------------------------ showcase */
+(function () {
+  var kinds = ['Original films', 'Visual experiments', 'Challenges', 'Breakdowns'];
+  var items = [
+    { k: 0, t: 'Our first film', g: 'radial-gradient(circle at 30% 60%,#ff7a59,transparent 55%),radial-gradient(circle at 75% 35%,#6a4cff,transparent 50%),#120a14' },
+    { k: 3, t: 'Making-of, episode 1', g: 'radial-gradient(circle at 70% 60%,#ff5f8f,transparent 55%),radial-gradient(circle at 20% 30%,#2a8f9a,transparent 50%),#0a0c12' },
+    { k: 1, t: '[Experiment title]', g: 'radial-gradient(circle at 50% 50%,#ffb36b,transparent 45%),radial-gradient(circle at 85% 80%,#a03a7c,transparent 50%),#100a0c' },
+    { k: 2, t: '[Challenge title]', g: 'radial-gradient(circle at 25% 40%,#8a6bff,transparent 50%),radial-gradient(circle at 80% 70%,#ff7a59,transparent 45%),#0b0a12' },
+    { k: 3, t: '[Breakdown title]', g: 'radial-gradient(circle at 60% 30%,#e0608f,transparent 50%),radial-gradient(circle at 20% 80%,#ffa860,transparent 45%),#120a0e' },
+    { k: 1, t: '[Experiment title]', g: 'radial-gradient(circle at 40% 70%,#3fb6b0,transparent 45%),radial-gradient(circle at 70% 30%,#ff6f8e,transparent 50%),#080b10' }
+  ];
+  var reel = document.getElementById('reel'), fbox = document.getElementById('filters');
+  if (!reel) return;
+  var esc = function (x) { return String(x).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  reel.innerHTML = items.map(function (it) {
+    return '<a class="work" data-k="' + it.k + '" href="https://www.youtube.com/" target="_blank" rel="noopener" style="--g:' + it.g + '">' +
+      '<div class="frame"><span class="soon">Coming soon</span><span class="play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg></span></div>' +
+      '<div class="meta"><p class="t">' + esc(it.t) + '</p><p class="k">' + esc(kinds[it.k].replace(/s$/, '')) + '</p></div></a>';
+  }).join('');
+  var btns = [];
+  ['All'].concat(kinds).forEach(function (label, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'route' + (i === 0 ? ' on' : ''); b.textContent = label;
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      reel.querySelectorAll('.work').forEach(function (w) { w.classList.toggle('off', i > 0 && +w.getAttribute('data-k') !== i - 1); });
+    });
+    fbox.appendChild(b); btns.push(b);
+  });
+})();
+
 /* ------------------------------------------------------------------ reveal */
 (function () {
   var els = document.querySelectorAll('.rv');
-  document.querySelectorAll('.col, .hero').forEach(function (c) { c.querySelectorAll('.rv').forEach(function (e, i) { e.style.setProperty('--i', i); }); });
+  document.querySelectorAll('.col, .hero, .show').forEach(function (c) { c.querySelectorAll('.rv').forEach(function (e, i) { e.style.setProperty('--i', i); }); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (ents) { ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   els.forEach(function (e) { io.observe(e); });
@@ -790,8 +855,8 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
     var narrow = W < 860 || portrait;
     var side = narrow ? 0 : num(sA, 'data-side', 0) + (num(sB, 'data-side', 0) - num(sA, 'data-side', 0)) * te;
     var mul = num(sA, 'data-scale', 1) + (num(sB, 'data-scale', 1) - num(sA, 'data-scale', 1)) * te;
-    var base = narrow ? Math.min(W * 1.02, H * (portrait ? 0.5 : 0.66)) : Math.min(W * (aspect > 2.1 ? 0.38 : 0.43), H * 0.95);  // bigger objects than the spec
-    var tscale = Math.min(base * mul, H * 1.15);
+    var base = narrow ? Math.min(W * 1.02, H * (portrait ? 0.56 : 0.72)) : Math.min(W * (aspect > 2.1 ? 0.44 : 0.5), H * 1.08);  // bigger objects than the spec
+    var tscale = Math.min(base * mul, H * 1.3);
     var dustMix = (A === DUST ? 1 - te : 0) + (B === DUST ? te : 0);
     if (dustMix > 0) tscale += (Math.max(tscale, W * 0.5, H * 0.75) - tscale) * dustMix;
     var tcx = W / 2 + side * W * (aspect > 2.1 ? 0.22 : 0.25), tcy = H / 2 + (portrait && A !== GLASS && A !== DUST ? -H * 0.14 * (1 - dustMix) : 0);
@@ -827,7 +892,7 @@ footer .links a{color:var(--t2);text-decoration:none}footer .links a:hover{color
       var dustMixL = dustMix;
       var force = params.force, R = Math.max(110, Math.min(W, H) * 0.15), GR = R * 2.6;
       var glassMix = (A === GLASS ? 1 - te : 0) + (B === GLASS ? te : 0);
-      var alphaMul = (narrow ? (side === 0 && dustMixL + glassMix > 0.5 ? 0.7 : 0.3) : 1) * (1 + dustMixL * 2.2) * (1 - glassMix * 0.45) * Math.min(1, 52000 / count) * 1.35;
+      var alphaMul = (narrow ? (side === 0 && dustMixL + glassMix > 0.5 ? 0.7 : 0.3) : 1) * (1 + dustMixL * (scrollY > H ? 0.9 : 2.2)) * (1 - glassMix * 0.62) * Math.min(1, 52000 / count) * 1.35;
       var src = cur, dst = 1 - cur;
       gl.useProgram(pSim);
       var pa = A === DUST ? dummyPos : posTex[A], pb = B === DUST ? dummyPos : posTex[B];
